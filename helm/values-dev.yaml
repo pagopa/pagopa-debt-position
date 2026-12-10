@@ -4,7 +4,7 @@ microservice-chart:
   fullnameOverride: ""
   image:
     repository: ghcr.io/pagopa/pagopa-debt-position
-    tag: "1.4.0"
+    tag: "1.4.0-1-hibernate-warning-log"
     pullPolicy: Always
   livenessProbe:
     httpGet:
@@ -122,6 +122,7 @@ microservice-chart:
     LOG_LEVEL: "INFO"
     SQL_LOG_LEVEL: "ERROR"
     SQL_BINDER_LOG_LEVEL: "ERROR"
+    HIBERNATE_LOCKING_LOG_LEVEL: "ERROR"
     MAX_DEBT_POSITIONS: "100"
     HIKARI_MAXIMUM_POOL_SIZE: "30"
     HIKARI_MAX_LIFETIME: "900000"
