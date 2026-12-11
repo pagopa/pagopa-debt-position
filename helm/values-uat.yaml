@@ -113,7 +113,7 @@ microservice-chart:
     GPD_ARCHIVE_BATCH_OPERATION_SIZE: "1000"
     AUX_DIGIT: "3"
     NODE_HOST: "https://api.uat.platform.pagopa.it"
-    NODE_CHECK_POSITION_PATH: "/nodo/nodo-per-pm/v1/checkPosition"
+    NODE_CHECK_POSITION_PATH: "/nodo-auth/node-for-ecommerce/v1/checkPosition"
     NODE_CONNECTION_TIMEOUT: "3000"
     SEND_HOST: "https://api.uat.notifichedigitali.it"
     NOTIFICATION_PRICE_PATH: "/delivery/v2.3/price/{paTaxId}/{noticeCode}"
@@ -145,7 +145,7 @@ microservice-chart:
     APPLICATIONINSIGHTS_CONNECTION_STRING: 'ai-u-connection-string'
     SPRING_DATASOURCE_PASSWORD: "db-apd-user-password"
     SPRING_DATASOURCE_USERNAME: "db-apd-user-name"
-    NODE_SUBSCRIPTION_KEY: "gpd-u-node-subscription-key"
+    NODE_SUBSCRIPTION_KEY: "gpd-u-node-for-ecommerce-subkey"
     SEND_SUBSCRIPTION_KEY: "gpd-u-send-subscription-key"
     GPD_ARCHIVE_SA_CONNECTION_STRING: "gpd-archive-u-sa-connection-string"
     OTEL_EXPORTER_OTLP_HEADERS: elastic-apm-secret-token
