@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <property name="SAMPLING_RATE" value="10"/>
-
         <springProperty name="ECS_SERVICE_VERSION" source="info.application.version"/>
 
-        <appender name="ECS_JSON_SAMPLED" class="ch.qos.logback.core.ConsoleAppender">
+        <appender name="ECS_JSON" class="ch.qos.logback.core.ConsoleAppender">
             <encoder class="co.elastic.logging.logback.EcsEncoder">
                 <serviceName>${SERVICE_NAME:-pagopa-debt-position}</serviceName>
                 <serviceVersion>${ECS_SERVICE_VERSION}</serviceVersion>
                 <serviceEnvironment>${ENV:-loc}</serviceEnvironment>
                 <throwableConverter class="it.gov.pagopa.debtposition.config.logging.TrimmedThrowableConverter"/>
             </encoder>
-            <filter class="it.gov.pagopa.debtposition.config.SamplingFilter">
-                <rate>${SAMPLING_RATE}</rate>
-                <maxBurst>50</maxBurst>
-            </filter>
             <filter class="ch.qos.logback.classic.filter.LevelFilter">
                 <level>ERROR</level>
                 <onMatch>DENY</onMatch>
@@ -37,7 +31,7 @@
         </appender>
 
         <root level="INFO">
-            <appender-ref ref="ECS_JSON_SAMPLED"/>
+            <appender-ref ref="ECS_JSON"/>
             <appender-ref ref="ECS_JSON_ERRORS"/>
         </root>
 
